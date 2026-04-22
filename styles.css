@@ -1,0 +1,104 @@
+/* 1. Variables et Mode Sombre */
+:root {
+    --primary: #4a90e2;
+    --success: #2ecc71;
+    --danger: #e74c3c;
+    --warning: #f1c40f;
+    --bg-color: #f8f9fa;
+    --card-bg: #ffffff;
+    --text-color: #2c3e50;
+    --input-border: #eee;
+    --shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+body.dark-mode {
+    --bg-color: #1a1a2e;
+    --card-bg: #16213e;
+    --text-color: #e9ecef;
+    --input-border: #0f3460;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+    transition: 0.3s ease;
+}
+
+/* 2. Conteneur */
+.container {
+    background: var(--card-bg);
+    width: 100%;
+    max-width: 650px;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+}
+
+h1 { text-align: center; margin-bottom: 25px; color: var(--primary); }
+
+/* 3. Inputs et Recherche */
+.input-section { margin-bottom: 20px; }
+.input-group, .search-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+input, select {
+    padding: 12px;
+    border: 2px solid var(--input-border);
+    border-radius: 8px;
+    background: var(--card-bg);
+    color: var(--text-color);
+    outline: none;
+    flex: 1;
+}
+
+input:focus { border-color: var(--primary); }
+
+.btn-main {
+    background: var(--primary); color: white; border: none;
+    padding: 12px 20px; border-radius: 8px; cursor: pointer; font-weight: bold;
+}
+
+.theme-btn {
+    background: none; border: 1px solid var(--primary); color: var(--primary);
+    padding: 8px; border-radius: 50%; cursor: pointer;
+}
+
+/* 4. Tâches */
+.task-item {
+    display: flex; justify-content: space-between; align-items: center;
+    background: var(--card-bg); padding: 15px; margin-bottom: 12px;
+    border-radius: 10px; border-left: 6px solid #ccc;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    animation: fadeIn 0.4s ease;
+}
+
+.priority-haute { border-left-color: var(--danger); }
+.priority-moyenne { border-left-color: var(--warning); }
+.priority-basse { border-left-color: var(--success); }
+
+.completed { opacity: 0.6; background: #f0f0f0 !important; }
+.completed .task-name { text-decoration: line-through; }
+
+/* 5. Animations */
+@keyframes fadeIn { from { opacity:0; transform: translateY(10px); } to { opacity:1; } }
+
+.urgent-blink {
+    border: 2px solid var(--danger);
+    animation: pulse-red 2s infinite;
+}
+
+@keyframes pulse-red {
+    0% { box-shadow: 0 0 0 0 rgba(231, 76, 60, 0.4); }
+    70% { box-shadow: 0 0 0 10px rgba(231, 76, 60, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(231, 76, 60, 0); }
+}

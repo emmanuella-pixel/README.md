@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Connexion - My Todo App</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <button id="theme-toggle" class="theme-btn"><i class="fas fa-moon"></i></button>
+        <h1 id="auth-title">Connexion</h1>
+        <div class="input-section-vertical">
+            <input type="text" id="username" placeholder="Nom complet" >
+            <input type="email" id="email" placeholder="Adresse email">
+            <input type="password" id="password" placeholder="Mot de passe">
+            <div class="button-group">
+                <button id="main-btn" class="btn-main">Se connecter</button>
+                <p id="toggle-text">Pas encore de compte ? <a href="#" id="toggle-link">S'inscrire</a></p>
+            </div>
+        </div>
+        <p id="message" style="text-align:center; margin-top:10px"></p>
+    </div>
+    <script src="auth.js"></script>
+</body>
+</html>

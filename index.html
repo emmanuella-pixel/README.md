@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Ma TODO Liste</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div id="user-header">
+            <span id="welcome-message"></span> | 
+            <button id="theme-toggle" class="theme-btn"><i class="fas fa-circle-half-stroke"></i></button>
+            <button id="logout-btn" style="color:red; cursor:pointer; background:none; border:none">Déconnexion</button>
+        </div>
+        
+        <h1>Ma TODO Liste</h1>
+
+        <div class="input-group">
+            <input type="text" id="todo-input" placeholder="Titre de la tâche">
+            <input type="text" id="todo-description" placeholder="Description">
+            <select id="priority-select">
+                <option value="basse">Basse</option>
+                <option value="moyenne" selected>Moyenne</option>
+                <option value="haute">Haute</option>
+            </select>
+            <button onclick="addTask()" class="btn-main">Ajouter</button>
+        </div>
+
+        <div class="search-group">
+            <input type="text" id="search-input" placeholder=" Rechercher..." onkeyup="displayTasks()">
+            <button id="history-btn" onclick="toggleHistory()" class="btn-main" style="background:var(--success)">Historique</button>
+        </div>
+
+        <div class="display">
+            <p id="taskCount">Total: 0</p>
+            <p id="completedCount">Finies: 0</p>
+            <p id="remainingCount">En cours: 0</p>
+        </div>
+
+        <ul id="todo-list"></ul>
+    </div>
+    <script src="page.js"></script>
+</body>
+</html>
